@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Objednajte si servis bicykla v BikeFix Žilina.">
+  <title>Objednať servis — BikeFix Žilina</title>
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/bikefix-favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/bikefix-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/bikefix-favicon-48.png">
+  <link rel="icon" type="image/svg+xml" href="img/bikefix-favicon.svg">
+  <link rel="apple-touch-icon" sizes="48x48" href="img/bikefix-favicon-48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-order">
+  <header class="site-header">
+    <nav class="navigation" aria-label="Hlavná navigácia">
+      <a class="brand" href="index.html" aria-label="BikeFix Žilina — domov">
+        <img src="img/bikefix-logo.svg" alt="">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Otvoriť navigáciu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Domov</a>
+        <a href="sluzby.html">Služby a cenník</a>
+        <a class="active" href="objednavka.html" aria-current="page">Objednať servis</a>
+        <a href="kontakt.html">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="order-hero" aria-labelledby="page-title">
+      <div class="order-hero-shade"></div>
+      <div class="order-hero-content">
+        <h1 id="page-title">Objednať <span>servis</span></h1>
+        <p>Rezervuj si termín a my sa postaráme o tvoj bicykel.</p>
+      </div>
+    </section>
+
+    <form class="order-form" action="#" method="post">
+      <header class="order-form-heading">
+        <h2>Rezervačný formulár</h2>
+      </header>
+
+      <section class="form-section" aria-labelledby="contact-title">
+        <h3 id="contact-title">Kontaktné údaje</h3>
+        <div class="form-grid form-grid-two">
+          <div class="form-field">
+            <label for="order-name">Meno a priezvisko *</label>
+            <input type="text" id="order-name" name="name" placeholder="Napr. Ján Novák" required>
+          </div>
+          <div class="form-field">
+            <label for="order-email">E-mail *</label>
+            <input type="email" id="order-email" name="email" placeholder="napr. meno@gmail.com" autocomplete="email" aria-describedby="order-email-error" required>
+            <span class="field-error" id="order-email-error" role="alert" hidden></span>
+          </div>
+          <label>Telefón *
+            <input type="tel" name="phone" inputmode="tel" placeholder="+421 900 000 000" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="bike-title">
+        <h3 id="bike-title">Informácie o bicykli</h3>
+        <div class="form-grid form-grid-three">
+          <label>Typ bicykla *
+            <select name="bike-type" required>
+              <option value="">Vyber typ...</option>
+              <option>Horský bicykel (MTB)</option>
+              <option>Cestný bicykel</option>
+              <option>Mestské bicykle</option>
+              <option>Trekingový bicykel</option>
+              <option>Elektrobicykel</option>
+              <option>Iný bicykel</option>
+            </select>
+          </label>
+          <label>Značka bicykla *
+            <select name="brand" required>
+              <option value="">Vyber značku...</option>
+              <option>Trek</option>
+              <option>Specialized</option>
+              <option>Canyon</option>
+              <option>Scott</option>
+              <option>Giant</option>
+              <option>Iná značka</option>
+            </select>
+          </label>
+          <label>Model bicykla (nepovinné)
+            <input type="text" name="model" placeholder="Napr. Trek Marlin 7">
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="request-title">
+        <h3 id="request-title">Opis požiadavky</h3>
+        <div class="form-grid form-grid-two">
+          <label class="span-two">Popis problému / požiadavky *
+            <textarea class="request-description" name="description" placeholder="Popíš, čo je potrebné na bicykli opraviť..." maxlength="500" required></textarea>
+          </label>
+          <label>Preferovaný termín *
+            <input type="date" name="date" id="preferred-date" required>
+          </label>
+          <label>Preferovaný čas
+            <select name="time">
+              <option value="">Vyber čas...</option>
+              <option>Ráno, 8:00–12:00</option>
+              <option>Popoludní, 12:00–18:00</option>
+              <option>Dohodneme telefonicky</option>
+            </select>
+          </label>
+          <label class="span-two">Dodatočné informácie
+            <textarea name="additional" placeholder="Napr. chcem zavolať pred príchodom..."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <button class="order-submit" type="submit">Odoslať požiadavku <span aria-hidden="true">→</span></button>
+      <div class="order-privacy-note">
+        <p>Odoslaním formulára beriete na vedomie, že vaše osobné údaje budú spracované na účely vybavenia vašej objednávky.</p>
+        <a href="zasady-ochrany-osobnych-udajov.html">Zásady ochrany osobných údajov</a>
+      </div>
+      <p class="order-note">Po odoslaní formulára sa ti čo najskôr ozveme a potvrdíme termín. Zvyčajne do 24 hodín.</p>
+      <p class="order-success" role="status" hidden>Ďakujeme, tvoju požiadavku sme prijali. Čoskoro sa ti ozveme.</p>
+    </form>
+
+    <section class="order-benefits" aria-label="Výhody rezervácie">
+      <article class="order-benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>
+        <div><h2>Rýchla rezervácia</h2><p>Online do 2 minút.</p></div>
+      </article>
+      <article class="order-benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+        <div><h2>Potvrdenie termínu</h2><p>Ozveme sa ti čo najskôr.</p></div>
+      </article>
+      <article class="order-benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><h2>Spoľahlivý servis</h2><p>Tvoj bicykel je v našich dobrých rukách.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-info">
+      <div class="footer-info-inner">
+        <a class="footer-contact" href="tel:+421XXXXXXXXX">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 2.5 10 6l-2 3c1.4 3.1 3.9 5.6 7 7l3-2 3.5 3.5c.6.6.5 1.6-.2 2.1-1.2.9-2.7 1.4-4.3 1.4C9.1 21 3 14.9 3 7.5c0-1.6.5-3.1 1.4-4.3.5-.7 1.5-.8 2.1-.2Z"/>
+          </svg>
+          <div><strong>Telefón</strong><span>+421 XXX XXX XXX</span></div>
+        </a>
+        <a class="footer-contact" href="mailto:info@bikefixzilina.sk">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="1"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          <div><strong>E-mail</strong><span>info@bikefixzilina.sk</span></div>
+        </a>
+        <a class="footer-contact" href="https://www.google.com/maps/search/?api=1&amp;query=Zilina%2C%20Slovakia" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <div><strong>Adresa</strong><span>Žilina, Slovensko</span></div>
+        </a>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <div><strong>Otváracie hodiny</strong><span>Po–Pi: 8:00–18:00 / So: 9:00–13:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-main-inner">
+        <a class="footer-brand" href="index.html" aria-label="BikeFix Žilina — domov">
+          <img src="img/bikefix-logo.svg" alt="">
+        </a>
+        <nav class="footer-nav" aria-label="Pätička">
+          <a href="index.html">Domov</a>
+          <a href="sluzby.html">Služby a cenník</a>
+          <a href="objednavka.html" aria-current="page">Objednať servis</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+        <div class="footer-socials" aria-label="Sociálne siete">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" class="social-dot"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.6.4-1 1-1Z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="12" rx="4"/>
+              <path d="m10 9 5 3-5 3Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <p class="footer-copyright">© 2026 BikeFix Žilina. Všetky práva vyhradené.</p>
+    </div>
+  </footer>
+</body>
+</html>

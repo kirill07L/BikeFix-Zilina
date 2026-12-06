@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img">
+  <g fill="none" stroke="#baff18" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="4" d="m47 5 6 5 8-2 4 7 8 1 1 8 7 4-2 8 5 6-4 7 3 8-7 5-1 8-8 2-4 7-8-2-6 6-7-5-8 3-5-7-8-1-1-8-7-4 2-8-5-6 4-7-3-8 7-5 1-8 8-2 4-7 8 2z"/>
+    <circle cx="47" cy="45" r="25" stroke-width="2.6"/>
+    <circle cx="47" cy="45" r="17" stroke-width="2.4"/>
+    <circle cx="47" cy="45" r="10" stroke-width="2.2"/>
+    <path stroke-width="2.5" d="M52 37c-8-5-15 2-11 8 2 3 8 3 9 7 1 4-4 7-9 5"/>
+    <circle cx="47" cy="45" r="2.2" fill="#baff18" stroke="none"/>
+  </g>
+  <g font-family="'Arial Black', Helvetica, Arial, sans-serif" font-weight="900">
+    <text x="105" y="48" font-size="42" letter-spacing="-2.5" fill="#fff">BikeFix</text>
+    <text x="108" y="78" font-size="18" letter-spacing="7" fill="#baff18">ŽILINA</text>
+  </g>
+</svg>
