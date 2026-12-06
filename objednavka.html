@@ -42,7 +42,9 @@
       </div>
     </section>
 
-    <form class="order-form" action="#" method="post">
+    <form class="order-form" action="https://formspree.io/f/mnpvqlkj" method="POST">
+      <input type="hidden" name="_subject" value="Nová objednávka BikeFix Žilina">
+      <input type="hidden" name="_replyto">
       <header class="order-form-heading">
         <h2>Rezervačný formulár</h2>
       </header>
@@ -56,11 +58,12 @@
           </div>
           <div class="form-field">
             <label for="order-email">E-mail *</label>
-            <input type="email" id="order-email" name="email" placeholder="napr. meno@gmail.com" autocomplete="email" aria-describedby="order-email-error" required>
+            <input type="email" id="order-email" name="email" placeholder="napr. meno@firma.sk" autocomplete="email" aria-describedby="order-email-error" required>
             <span class="field-error" id="order-email-error" role="alert" hidden></span>
           </div>
           <label>Telefón *
-            <input type="tel" name="phone" inputmode="tel" placeholder="+421 900 000 000" required>
+            <input type="tel" name="phone" inputmode="tel" placeholder="+421 900 000 000" aria-describedby="order-phone-error" required>
+            <span class="field-error" id="order-phone-error" role="alert" hidden></span>
           </label>
         </div>
       </section>
@@ -126,6 +129,7 @@
       </div>
       <p class="order-note">Po odoslaní formulára sa ti čo najskôr ozveme a potvrdíme termín. Zvyčajne do 24 hodín.</p>
       <p class="order-success" role="status" hidden>Ďakujeme, tvoju požiadavku sme prijali. Čoskoro sa ti ozveme.</p>
+      <p class="order-error" role="alert" hidden>Požiadavku sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to znova.</p>
     </form>
 
     <section class="order-benefits" aria-label="Výhody rezervácie">

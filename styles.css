@@ -795,6 +795,8 @@ button { font: inherit; }
 }
 
 .form-grid input:user-invalid,
+.form-grid select:user-invalid,
+.form-grid textarea:user-invalid,
 .contact-form input:user-invalid {
   border-color: #b42318;
   box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
@@ -3605,6 +3607,140 @@ button:focus-visible {
   font-size: 15px;
   font-weight: 800;
   text-align: center;
+}
+
+.page-order .order-error {
+  margin: 14px 0 0;
+  color: #ff5d70;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.page-order .order-error {
+  margin: 14px 0 0;
+  color: #ff5d70;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.order-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: grid;
+  width: min(390px, calc(100% - 32px));
+  grid-template-columns: 44px minmax(0, 1fr) 32px;
+  align-items: start;
+  gap: 12px;
+  border: 1px solid rgba(184, 245, 34, 0.72);
+  border-radius: 8px;
+  background: #151515;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+  padding: 16px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.order-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.order-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.order-toast-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #B8F522;
+  color: #151515;
+}
+
+.order-toast-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.order-toast-copy {
+  min-width: 0;
+}
+
+.order-toast-copy strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.order-toast-copy p {
+  margin: 0;
+  color: #c6c8c3;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.order-toast-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #cfd2cc;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.order-toast-close:hover,
+.order-toast-close:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.order-toast.is-error {
+  border-color: rgba(255, 93, 112, 0.9);
+}
+
+.order-toast.is-error .order-toast-icon {
+  background: #ff5d70;
+  color: #fff;
+}
+
+.order-toast.is-error .order-toast-copy strong {
+  font-size: 13px;
+}
+
+.order-toast.is-error .order-toast-copy p {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .order-toast {
+    top: 12px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
 }
 
 .order-benefits {

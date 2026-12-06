@@ -119,10 +119,6 @@ const getEmailError = (input) => {
 
   if (!value) return "Zadajte e-mailovú adresu.";
 
-  if (input.closest(".order-form") && !value.toLowerCase().endsWith("@gmail.com")) {
-    return "V e-mailovej adrese chýba @gmail.com.";
-  }
-
   if (!value.includes("@")) return "V e-mailovej adrese chýba znak @.";
 
   const atCount = (value.match(/@/g) || []).length;
@@ -138,7 +134,7 @@ const getEmailError = (input) => {
   if (localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
     return "Časť pred znakom @ nie je správne tvorená.";
   }
-  if (!domain.includes(".")) return "Chýba bodka v doméne, napríklad @gmail.com.";
+  if (!domain.includes(".")) return "Chýba bodka v doméne, napríklad @firma.sk.";
 
   const domainParts = domain.split(".");
   if (domainParts.some((part) => !part)) {
@@ -195,15 +191,15 @@ const sanitizePhoneNumber = (value) => {
   for (let index = 0; index < value.length; index += 1) {
     const character = value[index];
 
-    if (/[0-9]/.test(character)) {
+    if (character === "+" && index === 0) {
       sanitized += character;
-    } else if (character === "+" && sanitized.length === 0) {
+    } else if (/\d/.test(character)) {
       sanitized += character;
     } else if (
       character === " " &&
-      /[0-9]$/.test(sanitized) &&
-      !sanitized.endsWith(" ") &&
-      (/[0-9]/.test(value.slice(index + 1)) || index === value.length - 1)
+      sanitized.length > 1 &&
+      /\d$/.test(sanitized) &&
+      !sanitized.endsWith(" ")
     ) {
       sanitized += character;
     }
@@ -212,20 +208,36 @@ const sanitizePhoneNumber = (value) => {
   return sanitized;
 };
 
+const getPhoneError = (value) => {
+  if (!value) return "Zadajte telefónne číslo.";
+  if (!value.startsWith("+")) {
+    return "Telefónne číslo musí obsahovať znamienko + na začiatku (napr. +421 900 000 000).";
+  }
+  if ((value.match(/\+/g) || []).length !== 1) {
+    return "Znamienko + môže byť iba raz a výhradne na začiatku.";
+  }
+  if (!/^\+[0-9][0-9 ]*$/.test(value)) {
+    return "Telefónne číslo môže obsahovať iba znamienko +, číslice a medzery.";
+  }
+  if (!/[0-9]/.test(value.slice(1))) {
+    return "Za znamienkom + musia nasledovať číslice.";
+  }
+  return "";
+};
+
 const setupPhoneInput = (form) => {
   const phoneInput = form.querySelector('input[name="phone"]');
   if (!phoneInput) return;
 
-  const updatePhoneValidity = () => {
-    phoneInput.setCustomValidity(
-      /\d/.test(phoneInput.value) ? "" : "Zadajte telefónne číslo obsahujúce aspoň jednu číslicu."
-    );
-  };
+  const errorElement = document.getElementById(phoneInput.getAttribute("aria-describedby"));
 
-  const normalizePhoneInput = () => {
-    phoneInput.value = sanitizePhoneNumber(phoneInput.value).trimEnd();
-    if (!/\d/.test(phoneInput.value)) phoneInput.value = "";
-    updatePhoneValidity();
+  const updatePhoneValidity = () => {
+    const error = getPhoneError(phoneInput.value);
+    phoneInput.setCustomValidity(error);
+    if (errorElement) {
+      errorElement.textContent = error;
+      errorElement.hidden = !error;
+    }
   };
 
   phoneInput.addEventListener("input", () => {
@@ -241,8 +253,49 @@ const setupPhoneInput = (form) => {
     updatePhoneValidity();
   });
 
-  phoneInput.addEventListener("blur", normalizePhoneInput);
-  form.addEventListener("submit", normalizePhoneInput);
+  phoneInput.addEventListener("paste", () => {
+    window.requestAnimationFrame(updatePhoneValidity);
+  });
+
+  phoneInput.addEventListener("blur", updatePhoneValidity);
+  form.addEventListener("submit", updatePhoneValidity);
+};
+
+const showOrderToast = ({ type, title, message }) => {
+  const existingToast = document.querySelector(".order-toast");
+  if (existingToast) existingToast.remove();
+
+  const toast = document.createElement("div");
+  toast.className = `order-toast ${type === "error" ? "is-error" : ""}`;
+  toast.setAttribute("role", type === "error" ? "alert" : "status");
+  toast.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+
+  const icon = type === "error"
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg>';
+
+  toast.innerHTML = `
+    <span class="order-toast-icon">${icon}</span>
+    <div class="order-toast-copy">
+      <strong>${title}</strong>
+      ${message ? `<p>${message}</p>` : ""}
+    </div>
+    <button class="order-toast-close" type="button" aria-label="Zavrieť oznámenie">×</button>
+  `;
+
+  document.body.append(toast);
+
+  let closeTimer;
+  const closeToast = () => {
+    clearTimeout(closeTimer);
+    toast.classList.remove("is-visible");
+    toast.classList.add("is-leaving");
+    window.setTimeout(() => toast.remove(), 220);
+  };
+
+  toast.querySelector(".order-toast-close").addEventListener("click", closeToast);
+  requestAnimationFrame(() => toast.classList.add("is-visible"));
+  closeTimer = window.setTimeout(closeToast, 5000);
 };
 
 const orderForm = document.querySelector(".order-form");
@@ -267,14 +320,60 @@ if (orderForm) {
     preferredDate.max = formatDate(latestDate);
   }
 
-  orderForm.addEventListener("submit", (event) => {
+  orderForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    const phoneInput = orderForm.querySelector('input[name="phone"]');
+    const phoneError = getPhoneError(phoneInput.value);
+    phoneInput.setCustomValidity(phoneError);
+
+    const phoneErrorElement = document.getElementById(phoneInput.getAttribute("aria-describedby"));
+    if (phoneErrorElement) {
+      phoneErrorElement.textContent = phoneError;
+      phoneErrorElement.hidden = !phoneError;
+    }
+
     if (!orderForm.reportValidity()) return;
 
     const submitButton = orderForm.querySelector(".order-submit");
+    const successMessage = orderForm.querySelector(".order-success");
+    const errorMessage = orderForm.querySelector(".order-error");
+    const emailInput = orderForm.querySelector('input[name="email"]');
+    const replyToInput = orderForm.querySelector('input[name="_replyto"]');
+
+    successMessage.hidden = true;
+    errorMessage.hidden = true;
+    replyToInput.value = emailInput.value.trim();
     submitButton.disabled = true;
-    submitButton.textContent = "Požiadavka odoslaná";
-    orderForm.querySelector(".order-success").hidden = false;
+    submitButton.textContent = "Odosielanie...";
+
+    try {
+      const response = await fetch(orderForm.action, {
+        method: "POST",
+        body: new FormData(orderForm),
+        headers: { Accept: "application/json" }
+      });
+
+      if (!response.ok) throw new Error("Formspree request failed");
+
+      orderForm.reset();
+      successMessage.hidden = true;
+      submitButton.textContent = "Odoslané";
+      showOrderToast({
+        type: "success",
+        title: "Objednávka bola úspešne odoslaná!",
+        message: "Ďakujeme za vašu požiadavku. Čoskoro vás budeme kontaktovať a potvrdíme termín."
+      });
+    } catch (error) {
+      errorMessage.hidden = true;
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Odoslať požiadavku <span aria-hidden="true">→</span>';
+      showOrderToast({
+        type: "error",
+        title: "Objednávku sa nepodarilo odoslať. Skúste to znova.",
+        message: ""
+      });
+    }
   });
 }
 
