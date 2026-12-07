@@ -340,6 +340,7 @@ if (orderForm) {
     const errorMessage = orderForm.querySelector(".order-error");
     const emailInput = orderForm.querySelector('input[name="email"]');
     const replyToInput = orderForm.querySelector('input[name="_replyto"]');
+    const phoneConfirmationInput = orderForm.querySelector('input[name="phone_confirmation_not_needed"]');
 
     successMessage.hidden = true;
     errorMessage.hidden = true;
@@ -348,9 +349,11 @@ if (orderForm) {
     submitButton.textContent = "Odosielanie...";
 
     try {
+      const formData = new FormData(orderForm);
+      formData.set("phone_confirmation_not_needed", phoneConfirmationInput.checked ? phoneConfirmationInput.value : "Nie");
       const response = await fetch(orderForm.action, {
         method: "POST",
-        body: new FormData(orderForm),
+        body: formData,
         headers: { Accept: "application/json" }
       });
 
